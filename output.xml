@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.7 on win32)" generated="2025-09-03T09:52:52.572322" rpa="false" schemaversion="5">
+<suite id="s1" name="Testes" source="C:\Users\joaoqueiroz\Desktop\Robot_testes\testes.robot">
+<test id="s1-t1" name="Caso de teste 1 - Acesso ao menu &quot;Eletrônicos&quot;" line="5">
+<kw name="Abrir navegador" owner="resource_testes">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:52:53.147519" level="INFO">Opening browser 'chrome' to base url 'https://www.Amazon.com.br'.</msg>
+<arg>https://www.Amazon.com.br</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-03T09:52:53.147310" elapsed="8.289560"/>
+</kw>
+<status status="PASS" start="2025-09-03T09:52:53.146621" elapsed="8.290583"/>
+</kw>
+<kw name="Entrar no menu &quot;Eletrônicos&quot;" owner="resource_testes">
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-03T09:53:01.438562" elapsed="0.141772"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${eletronicos}</arg>
+<arg>timeout=5</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-03T09:53:01.580798" elapsed="0.299251"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:01.880675" level="INFO">Clicking element '//a[contains(text(),'Eletrônicos')]'.</msg>
+<arg>locator=${eletronicos}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T09:53:01.880319" elapsed="2.202067"/>
+</kw>
+<status status="PASS" start="2025-09-03T09:53:01.437879" elapsed="2.644630"/>
+</kw>
+<kw name="Verificar se o título da página fica &quot;Eletrônicos e Tecnologia | Amazon.com.br&quot;" owner="resource_testes">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>text=Eletrônicos e Tecnologia</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-09-03T09:53:04.083468" elapsed="0.036469"/>
+</kw>
+<status status="PASS" start="2025-09-03T09:53:04.083171" elapsed="0.036902"/>
+</kw>
+<kw name="Verificar se aparece a categoria &quot;Computadores e Informática&quot;" owner="resource_testes">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${carrossel}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-03T09:53:04.121498" elapsed="0.048992"/>
+</kw>
+<status status="PASS" start="2025-09-03T09:53:04.120975" elapsed="0.049659"/>
+</kw>
+<status status="PASS" start="2025-09-03T09:52:53.145285" elapsed="11.025839"/>
+</test>
+<test id="s1-t2" name="Caso de teste 2 - Pesquisa de um Produto" line="11">
+<kw name="Escrever o nome do Notebook Acer na barra de Pesquisa" owner="resource_testes" source_name="Escrever o nome do ${produto} na barra de Pesquisa">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:04.174192" level="INFO">Typing text 'Notebook Acer' into text field 'twotabsearchtextbox'.</msg>
+<arg>locator=${barra_pesquisa}</arg>
+<arg>text=${produto}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T09:53:04.173726" elapsed="0.370504"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:04.547522" level="INFO">Clicking element 'nav-search-submit-button'.</msg>
+<arg>locator=${botao_pesquisa}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T09:53:04.545821" elapsed="0.666482"/>
+</kw>
+<status status="PASS" start="2025-09-03T09:53:04.173273" elapsed="1.039323"/>
+</kw>
+<kw name="Fechar" owner="resource_testes">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:06.853184" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-6.png"&gt;&lt;img src="selenium-screenshot-6.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-09-03T09:53:05.213658" elapsed="1.639818"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-03T09:53:06.853818" elapsed="2.262971"/>
+</kw>
+<status status="PASS" start="2025-09-03T09:53:05.213225" elapsed="3.904008"/>
+</kw>
+<status status="PASS" start="2025-09-03T09:53:04.172509" elapsed="4.946095"/>
+</test>
+<test id="s1-t3" name="Caso de teste 3 - Pesquisando uma lista de produtos" line="15">
+<kw name="Abrir navegador" owner="resource_testes">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:09.123646" level="INFO">Opening browser 'chrome' to base url 'https://www.Amazon.com.br'.</msg>
+<arg>https://www.Amazon.com.br</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-03T09:53:09.123209" elapsed="3.740183"/>
+</kw>
+<status status="PASS" start="2025-09-03T09:53:09.122421" elapsed="3.741144"/>
+</kw>
+<kw name="Entrar no menu &quot;Eletrônicos&quot;" owner="resource_testes">
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-03T09:53:12.864845" elapsed="0.130313"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${eletronicos}</arg>
+<arg>timeout=5</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-03T09:53:12.997091" elapsed="0.297530"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:13.295007" level="INFO">Clicking element '//a[contains(text(),'Eletrônicos')]'.</msg>
+<arg>locator=${eletronicos}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T09:53:13.294796" elapsed="1.953325"/>
+</kw>
+<status status="PASS" start="2025-09-03T09:53:12.864267" elapsed="2.383964"/>
+</kw>
+<kw name="Verificar se o título da página fica &quot;Eletrônicos e Tecnologia | Amazon.com.br&quot;" owner="resource_testes">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>text=Eletrônicos e Tecnologia</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-09-03T09:53:15.249463" elapsed="0.055038"/>
+</kw>
+<status status="PASS" start="2025-09-03T09:53:15.248811" elapsed="0.055813"/>
+</kw>
+<kw name="Iterando a lista de produtos" owner="resource_testes">
+<for flavor="IN">
+<iter>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:15.306032" level="INFO">Typing text 'Iphone' into text field 'twotabsearchtextbox'.</msg>
+<arg>locator=${barra_pesquisa}</arg>
+<arg>text=${produto_lista}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T09:53:15.305813" elapsed="0.267412"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:15.573823" level="INFO">Clicking element 'nav-search-submit-button'.</msg>
+<arg>locator=${botao_pesquisa}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T09:53:15.573505" elapsed="1.761844"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-03T09:53:19.336810" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-03T09:53:17.335524" elapsed="2.001449"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:19.656952" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-7.png"&gt;&lt;img src="selenium-screenshot-7.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-09-03T09:53:19.337199" elapsed="0.320045"/>
+</kw>
+<kw name="Go Back" owner="SeleniumLibrary">
+<doc>Simulates the user clicking the back button on their browser.</doc>
+<status status="PASS" start="2025-09-03T09:53:19.657458" elapsed="0.622893"/>
+</kw>
+<var name="${produto_lista}">Iphone</var>
+<status status="PASS" start="2025-09-03T09:53:15.305690" elapsed="4.974745"/>
+</iter>
+<iter>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:20.280974" level="INFO">Typing text 'Ipad' into text field 'twotabsearchtextbox'.</msg>
+<arg>locator=${barra_pesquisa}</arg>
+<arg>text=${produto_lista}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T09:53:20.280726" elapsed="0.255255"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:20.536443" level="INFO">Clicking element 'nav-search-submit-button'.</msg>
+<arg>locator=${botao_pesquisa}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T09:53:20.536182" elapsed="1.631234"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-03T09:53:24.168818" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-03T09:53:22.167632" elapsed="2.001494"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:24.418720" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-8.png"&gt;&lt;img src="selenium-screenshot-8.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-09-03T09:53:24.169593" elapsed="0.249386"/>
+</kw>
+<kw name="Go Back" owner="SeleniumLibrary">
+<doc>Simulates the user clicking the back button on their browser.</doc>
+<status status="PASS" start="2025-09-03T09:53:24.419397" elapsed="0.131707"/>
+</kw>
+<var name="${produto_lista}">Ipad</var>
+<status status="PASS" start="2025-09-03T09:53:20.280597" elapsed="4.270779"/>
+</iter>
+<iter>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:24.552628" level="INFO">Typing text 'AppleWatch' into text field 'twotabsearchtextbox'.</msg>
+<arg>locator=${barra_pesquisa}</arg>
+<arg>text=${produto_lista}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T09:53:24.552000" elapsed="0.413363"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:24.966160" level="INFO">Clicking element 'nav-search-submit-button'.</msg>
+<arg>locator=${botao_pesquisa}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T09:53:24.965877" elapsed="1.858027"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-03T09:53:28.825321" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-03T09:53:26.824081" elapsed="2.001387"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:29.205438" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-9.png"&gt;&lt;img src="selenium-screenshot-9.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-09-03T09:53:28.825703" elapsed="0.379919"/>
+</kw>
+<kw name="Go Back" owner="SeleniumLibrary">
+<doc>Simulates the user clicking the back button on their browser.</doc>
+<status status="PASS" start="2025-09-03T09:53:29.205973" elapsed="0.159376"/>
+</kw>
+<var name="${produto_lista}">AppleWatch</var>
+<status status="PASS" start="2025-09-03T09:53:24.551741" elapsed="4.813768"/>
+</iter>
+<iter>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:29.366410" level="INFO">Typing text 'AirPods' into text field 'twotabsearchtextbox'.</msg>
+<arg>locator=${barra_pesquisa}</arg>
+<arg>text=${produto_lista}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T09:53:29.365886" elapsed="0.458591"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:29.825031" level="INFO">Clicking element 'nav-search-submit-button'.</msg>
+<arg>locator=${botao_pesquisa}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T09:53:29.824741" elapsed="1.690278"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-03T09:53:33.515752" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-03T09:53:31.515283" elapsed="2.000685"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:33.645232" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-10.png"&gt;&lt;img src="selenium-screenshot-10.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-09-03T09:53:33.516306" elapsed="0.129050"/>
+</kw>
+<kw name="Go Back" owner="SeleniumLibrary">
+<doc>Simulates the user clicking the back button on their browser.</doc>
+<status status="PASS" start="2025-09-03T09:53:33.645508" elapsed="0.079342"/>
+</kw>
+<var name="${produto_lista}">AirPods</var>
+<status status="PASS" start="2025-09-03T09:53:29.365706" elapsed="4.359290"/>
+</iter>
+<var>${produto_lista}</var>
+<value>@{produtos_lista}</value>
+<status status="PASS" start="2025-09-03T09:53:15.305509" elapsed="18.419569"/>
+</for>
+<status status="PASS" start="2025-09-03T09:53:15.305280" elapsed="18.419931"/>
+</kw>
+<kw name="Fechar" owner="resource_testes">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-09-03T09:53:33.933028" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-11.png"&gt;&lt;img src="selenium-screenshot-11.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-09-03T09:53:33.726206" elapsed="0.206969"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-03T09:53:33.933363" elapsed="2.275789"/>
+</kw>
+<status status="PASS" start="2025-09-03T09:53:33.725774" elapsed="2.483609"/>
+</kw>
+<status status="PASS" start="2025-09-03T09:53:09.120990" elapsed="27.088991"/>
+</test>
+<status status="PASS" start="2025-09-03T09:52:52.573924" elapsed="43.638308"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Testes" id="s1" pass="3" fail="0" skip="0">Testes</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
